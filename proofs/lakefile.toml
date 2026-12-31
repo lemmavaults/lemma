@@ -1,0 +1,5 @@
+name = "lemma"
+defaultTargets = ["Lemma"]
+
+[[lean_lib]]
+name = "Lemma"

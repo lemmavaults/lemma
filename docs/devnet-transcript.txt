@@ -1,0 +1,236 @@
+$ lemma --help
+Lemma vault client. Share accounting is proved in Lean 4.
+
+Usage: lemma [OPTIONS] <COMMAND>
+
+Commands:
+  init              Write cluster, RPC URL, keypair path, and program id
+  config            Show the loaded config
+  initialize-vault  Create the vault, mints, and vault token account. Run once
+  faucet            Mint 1,000 lUSD to the configured wallet. One claim per hour
+  deposit           Deposit lUSD and receive vault shares
+  redeem            Burn shares and receive lUSD. Rounds down
+  withdraw          Withdraw an exact lUSD amount. Burns enough shares, rounded up
+  harvest           Accrue simulated yield. Harvest authority only. Devnet stand-in, not a strategy
+  status            Show vault TVL, share price, and the configured wallet position
+  proofs            List Lean theorems and whether the local proof build succeeded
+
+Options:
+      --json             Print machine-readable JSON
+      --config <CONFIG>  Config file. Defaults to ~/.config/lemma/config.toml
+  -h, --help             Print help
+  -V, --version          Print version
+
+Examples:
+  lemma init --cluster devnet --keypair ~/.config/solana/id.json
+  lemma initialize-vault
+  lemma faucet
+  lemma deposit 100
+  lemma status
+  lemma harvest 10
+  lemma withdraw 25
+  lemma redeem 10
+  lemma proofs
+  lemma --json status
+
+$ lemma init --cluster devnet --keypair ~/.config/solana/id.json --program-id HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+wrote ~/.config/lemma/config.toml
+cluster     devnet
+rpc         https://api.devnet.solana.com
+keypair     ~/.config/solana/id.json
+program id  HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+
+$ lemma config
+cluster     devnet
+rpc         https://api.devnet.solana.com
+keypair     ~/.config/solana/id.json
+program id  HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+
+$ lemma initialize-vault
+initialized vault
+signature     2FqLfRTLwEWsX5cr7Y8TfRseZ5Ey4RgHFuu99uHkVDstowdQwyLP6JSvPRRJy2jzFHfVzaqqYvUomQiW87hrRnJ6
+slot          539112918
+confirmation  finalized
+explorer      https://explorer.solana.com/tx/2FqLfRTLwEWsX5cr7Y8TfRseZ5Ey4RgHFuu99uHkVDstowdQwyLP6JSvPRRJy2jzFHfVzaqqYvUomQiW87hrRnJ6?cluster=devnet
+
+$ lemma faucet
+minted 1000.000000 lUSD
+signature     4w2RnxQBd6kEG2PmjXLraUm9kSbP2hK6c1PU2PBEWhsxwe8Ua4m6Vdj4BzG9SwtWJ6dxiS334DPqNcn3g2pAbDV1
+slot          539112923
+confirmation  finalized
+explorer      https://explorer.solana.com/tx/4w2RnxQBd6kEG2PmjXLraUm9kSbP2hK6c1PU2PBEWhsxwe8Ua4m6Vdj4BzG9SwtWJ6dxiS334DPqNcn3g2pAbDV1?cluster=devnet
+
+$ lemma status
+cluster            devnet
+program            HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+vault              BdDUndFYrHvVobNBds3o7BnywbRSrdYr9RRy7mFuGeK9
+asset mint         7wiZzzXZe8yUNyvy4NS4xM3zVyMJnLSnKsPJet5XxNZL
+share mint         F5jaBn7o5C4533Ldc4tBLttN62euAC8mmi27LgHxzUqM
+harvest authority  5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+tvl                0.000000 lUSD
+share supply       0.000000 lmaUSD
+share price        0.000001000000 lUSD per lmaUSD
+wallet             5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+wallet SOL         0.242220875
+wallet lUSD        1000.000000
+wallet shares      0.000000
+position           0.000000 lUSD
+
+$ lemma deposit 100
+deposited 100.000000 lUSD
+minted    100000000.000000 lmaUSD
+signature     3Sz9d2zSaw6w4fJXKok6bvo1cwhAMCrs39umU9eFizyw36Q2pPM5zhx6sPan7mKTNs7YZfMRRxY5HDU6nmSLLPxk
+slot          539112928
+confirmation  finalized
+explorer      https://explorer.solana.com/tx/3Sz9d2zSaw6w4fJXKok6bvo1cwhAMCrs39umU9eFizyw36Q2pPM5zhx6sPan7mKTNs7YZfMRRxY5HDU6nmSLLPxk?cluster=devnet
+
+$ lemma status
+cluster            devnet
+program            HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+vault              BdDUndFYrHvVobNBds3o7BnywbRSrdYr9RRy7mFuGeK9
+asset mint         7wiZzzXZe8yUNyvy4NS4xM3zVyMJnLSnKsPJet5XxNZL
+share mint         F5jaBn7o5C4533Ldc4tBLttN62euAC8mmi27LgHxzUqM
+harvest authority  5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+tvl                100.000000 lUSD
+share supply       100000000.000000 lmaUSD
+share price        0.000001000000 lUSD per lmaUSD
+wallet             5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+wallet SOL         0.241461400
+wallet lUSD        900.000000
+wallet shares      100000000.000000
+position           100.000000 lUSD
+
+$ lemma harvest 10
+accrued 10.000000 lUSD as simulated yield
+signature     zDke2p8KhCJ3FAnmaq4CPuPgMZiXcKcGNTK2hGhcG9Y2CFKi4q6UWqx2CoeJZPynWwrQx8ncnH7pVEvnMDHwRrU
+slot          539112934
+confirmation  finalized
+explorer      https://explorer.solana.com/tx/zDke2p8KhCJ3FAnmaq4CPuPgMZiXcKcGNTK2hGhcG9Y2CFKi4q6UWqx2CoeJZPynWwrQx8ncnH7pVEvnMDHwRrU?cluster=devnet
+
+$ lemma status
+cluster            devnet
+program            HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+vault              BdDUndFYrHvVobNBds3o7BnywbRSrdYr9RRy7mFuGeK9
+asset mint         7wiZzzXZe8yUNyvy4NS4xM3zVyMJnLSnKsPJet5XxNZL
+share mint         F5jaBn7o5C4533Ldc4tBLttN62euAC8mmi27LgHxzUqM
+harvest authority  5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+tvl                110.000000 lUSD
+share supply       100000000.000000 lmaUSD
+share price        0.000001099999 lUSD per lmaUSD
+wallet             5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+wallet SOL         0.241456400
+wallet lUSD        890.000000
+wallet shares      100000000.000000
+position           109.999999 lUSD
+
+$ lemma withdraw 25
+withdrew 25.000000 lUSD
+burned   22727272.747934 lmaUSD
+signature     61fX2ocXVPW4MFBSx3NwvchQesAyiVuTc5a4xZuqk2kw7WX8VoYpyoDCz9ahLs223PXopm438cLJB28Sf6xD9ii
+slot          539112941
+confirmation  finalized
+explorer      https://explorer.solana.com/tx/61fX2ocXVPW4MFBSx3NwvchQesAyiVuTc5a4xZuqk2kw7WX8VoYpyoDCz9ahLs223PXopm438cLJB28Sf6xD9ii?cluster=devnet
+
+$ lemma redeem 10
+redeemed 10.000000 lmaUSD
+received 0.000010 lUSD
+signature     5fGg6vgaV4uyzLKmzS8Cai6LkDdgMziHBRc6WR4VzJb2NvdFGp16jGZSq92UhswWJk6U5y9jhcQ58FJ5534nu8SB
+slot          539112946
+confirmation  finalized
+explorer      https://explorer.solana.com/tx/5fGg6vgaV4uyzLKmzS8Cai6LkDdgMziHBRc6WR4VzJb2NvdFGp16jGZSq92UhswWJk6U5y9jhcQ58FJ5534nu8SB?cluster=devnet
+
+$ lemma stats
+cluster            devnet
+program            HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe
+vault              BdDUndFYrHvVobNBds3o7BnywbRSrdYr9RRy7mFuGeK9
+asset mint         7wiZzzXZe8yUNyvy4NS4xM3zVyMJnLSnKsPJet5XxNZL
+share mint         F5jaBn7o5C4533Ldc4tBLttN62euAC8mmi27LgHxzUqM
+harvest authority  5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+tvl                84.999990 lUSD
+share supply       77272717.252066 lmaUSD
+share price        0.000001100000 lUSD per lmaUSD
+wallet             5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1
+wallet SOL         0.241446400
+wallet lUSD        915.000010
+wallet shares      77272717.252066
+position           84.999989 lUSD
+
+$ lemma --json status
+{
+  "asset_mint": "7wiZzzXZe8yUNyvy4NS4xM3zVyMJnLSnKsPJet5XxNZL",
+  "cluster": "devnet",
+  "harvest_authority": "5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1",
+  "position_assets": 84999989,
+  "position_display": "84.999989",
+  "program_id": "HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe",
+  "share_mint": "F5jaBn7o5C4533Ldc4tBLttN62euAC8mmi27LgHxzUqM",
+  "share_price": "0.000001100000",
+  "share_supply": 77272717252066,
+  "share_supply_display": "77272717.252066",
+  "tvl": 84999990,
+  "tvl_display": "84.999990",
+  "vault": "BdDUndFYrHvVobNBds3o7BnywbRSrdYr9RRy7mFuGeK9",
+  "wallet": "5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1",
+  "wallet_assets": 915000010,
+  "wallet_assets_display": "915.000010",
+  "wallet_shares": 77272717252066,
+  "wallet_shares_display": "77272717.252066",
+  "wallet_sol_lamports": 241446400
+}
+
+$ lemma proofs
+lean     4.37.1
+build    passed
+sorry    none
+
+convertToAssets_le_assets                proved
+  A redeem of at most the outstanding shares cannot exceed vault assets when the share bound holds.
+solvency                                 proved
+  Redeeming every outstanding share cannot exceed vault assets.
+deposit_assets                           proved
+  A successful deposit increases vault assets by the deposited amount.
+deposit_shares                           proved
+  A successful deposit increases share supply by the minted shares.
+deposit_mints_positive                   proved
+  A successful deposit mints a positive share amount.
+redeem_conservation                      proved
+  A successful redeem decreases assets by the payout and shares by the burn.
+roundTrip_no_profit                      proved
+  Depositing, then redeeming the minted shares, returns at most the deposit.
+harvest_ok                               proved
+  A successful harvest increases assets and leaves share balances unchanged.
+harvest_monotone_claim                   proved
+  Increasing vault assets does not reduce a holder claim.
+harvest_monotone_price                   proved
+  A successful harvest does not reduce any holder claim.
+deposit_does_not_reduce_other_claim      proved
+  A deposit by one holder does not reduce the other holder redeemable assets.
+proRata_equal_shares                     proved
+  Equal share balances redeem equal asset amounts.
+sole_holder_claim                        proved
+  A holder of every share can redeem the vault-wide claim.
+deposit_preserves_share_bound            proved
+  A successful deposit preserves shares <= assets * VIRTUAL_SHARES.
+no_extract_beyond_vault                  proved
+  A redeem cannot pay out more assets than the vault holds.
+inflation_zero_share_wipe_rejected       proved
+  A deposit that would mint zero shares is rejected.
+inflation_numeric_bound                  proved
+  After a 1-unit first deposit and a 1e12 donation, a 1e12 victim deposit recovers more than half.
+
+=== error cases ===
+$ lemma deposit 0
+error: deposit amount must be greater than zero
+
+$ lemma faucet
+error: rpc sendTransaction: faucet cooldown is still active (custom program error 13)
+Program HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe invoke [1]
+Program HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe consumed 5802 of 200000 compute units
+Program HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe failed: custom program error: 0xd
+
+$ lemma --json deposit 0
+{"error":"deposit amount must be greater than zero"}
+
+$ lemma initialize-vault
+error: vault is already initialized
+

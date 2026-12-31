@@ -1,0 +1,26 @@
+[package]
+name = "lemma-vault"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Share-based SPL vault with virtual-share inflation protection."
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+lemma-math = { path = "../../crates/lemma-math" }
+lemma-interface = { path = "../../crates/lemma-interface" }
+solana-program = "=3.0.0"
+solana-system-interface = { version = "2.0.0", features = ["bincode"] }
+spl-token = { version = "=9.0.0", default-features = false, features = ["no-entrypoint"] }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

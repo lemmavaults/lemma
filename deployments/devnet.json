@@ -1,0 +1,14 @@
+{
+  "cluster": "devnet",
+  "program_id": "HnR8tE1mxiUjyJNirDmEFDvMrwCfacx46kxLDZYhajHe",
+  "program_data": "BQkDiTjs4Ko8TF7dmYSu9kAbGKC4ynxXw8ead8oVnYj2",
+  "upgrade_authority": "5WZ7swGq1aBEKfGpxWQDZcG8aEJkLZKn53wZW91y6Xj1",
+  "deploy_signature": "5UtS6iXjGAZvwyg4tqZTB63bR3N219YxeJD4iisPV8eDj34cyog1W8HTefKiMGDpmfJ84UZ1z5KDavdUG8xev7z9",
+  "deploy_slot": 539112884,
+  "vault": "BdDUndFYrHvVobNBds3o7BnywbRSrdYr9RRy7mFuGeK9",
+  "asset_mint": "7wiZzzXZe8yUNyvy4NS4xM3zVyMJnLSnKsPJet5XxNZL",
+  "share_mint": "F5jaBn7o5C4533Ldc4tBLttN62euAC8mmi27LgHxzUqM",
+  "asset_symbol": "lUSD",
+  "share_symbol": "lmaUSD",
+  "decimals": 6
+}

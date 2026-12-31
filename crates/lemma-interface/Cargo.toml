@@ -1,0 +1,9 @@
+[package]
+name = "lemma-interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Instruction tags, seeds, and account sizes for the Lemma vault program."
+
+[dependencies]
+lemma-math = { path = "../lemma-math" }

@@ -1,0 +1,33 @@
+[package]
+name = "lemma-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Command line client for the Lemma vault."
+
+[[bin]]
+name = "lemma"
+path = "src/main.rs"
+
+[dependencies]
+lemma-math = { path = "../crates/lemma-math" }
+lemma-interface = { path = "../crates/lemma-interface" }
+anyhow = "1"
+bincode = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+solana-address = ">=2.7.0, <2.11"
+solana-hash = "4"
+solana-instruction = "~3.5.0"
+solana-keypair = "3.1.2"
+solana-message = "4"
+solana-program-pack = "3.1.0"
+solana-signer = "3.0.1"
+solana-transaction = { version = "4", features = ["serde", "wincode"] }
+spl-associated-token-account-interface = "2.0.0"
+spl-token-interface = "3.0.0"
+toml = "0.8"

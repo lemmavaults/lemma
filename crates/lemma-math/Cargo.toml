@@ -1,0 +1,11 @@
+[package]
+name = "lemma-math"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Share math for the Lemma vault. Rounding favors the vault."
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"
